@@ -1,7 +1,7 @@
-/* Копейка · service worker ·的网络-first для оболочки */
-const BUILD = '3.2.0';
+/* Копейка · service worker */
+const BUILD = '4.0.0';
 const CACHE = 'kopeyka-' + BUILD;
-const SHELL = ['./', './index.html', './manifest.webmanifest'];
+const SHELL = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -20,8 +20,7 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('message', event => {
-  const d = event.data || {};
-  if (d.type === 'SKIP_WAITING') self.skipWaiting();
+  if ((event.data || {}).type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('fetch', event => {
@@ -36,7 +35,7 @@ self.addEventListener('fetch', event => {
     req.destination === 'document' ||
     url.pathname.endsWith('/') ||
     url.pathname.endsWith('index.html') ||
-    url.pathname.endsWith('manifest.webmanifest');
+    url.pathname.endsWith('manifest.json');
 
   if (isShell) {
     event.respondWith(

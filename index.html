@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<!-- Копейка v3.2 · стабильный полноэкранный режим -->
+<!-- Копейка v4.0 · заменить index.html целиком -->
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Копейка">
 <meta name="theme-color" content="#070D0B">
 <meta name="format-detection" content="telephone=no">
 <title>Копейка — учёт расходов и счетов</title>
-<link rel="manifest" href="./manifest.webmanifest">
-<link id="appIcon" rel="apple-touch-icon">
-<link id="favIcon" rel="icon">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link id="appIcon" rel="apple-touch-icon" href="./icon.svg">
 <style>
 :root{
   --bg0:#070D0B;--bg1:#0C1512;--sur:#111D18;--sur2:#16261F;--ovl:#1B2E26;
@@ -21,13 +21,16 @@
   --text:#EAF4EE;--muted:#8FA79B;--faint:#5E7268;
   --em:#2FD98A;--em-deep:#0E8F5B;--gold:#F6C453;--coral:#FF6257;
   --sky:#57B6FF;--violet:#9D7BFF;--magenta:#F06AA8;--teal:#39D0C4;--orange:#FF9A3D;
-  --sat:0px;--sab:0px;--sal:0px;--sar:0px;
+  --sat:env(safe-area-inset-top,0px);
+  --sab:env(safe-area-inset-bottom,0px);
+  --sal:env(safe-area-inset-left,0px);
+  --sar:env(safe-area-inset-right,0px);
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
-body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;
-  background:var(--bg0);color:var(--text);touch-action:manipulation;-webkit-font-smoothing:antialiased;
-  position:fixed;inset:0;width:100%;height:100%}
+html{height:100%}
+body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;
+  background:var(--bg0);color:var(--text);touch-action:manipulation;-webkit-font-smoothing:antialiased}
 button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer}
 input,select{font-family:inherit;color:var(--text)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:8px}
@@ -44,21 +47,21 @@ input,select{font-family:inherit;color:var(--text)}
 .grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.05;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
 
-#app{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;max-width:480px;margin:0 auto;
-  padding-left:var(--sal);padding-right:var(--sar)}
+#app{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;
+  max-width:480px;margin:0 auto;padding-left:var(--sal);padding-right:var(--sar)}
 @media(min-width:600px){#app{border-inline:1px solid var(--line)}}
-.topbar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;
+.topbar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;
   padding:calc(10px + var(--sat)) 14px 10px;border-bottom:1px solid var(--line);
-  background:rgba(9,15,12,.72);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3)}
+  background:rgba(9,15,12,.78);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3)}
 .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;letter-spacing:.3px;min-width:0}
 .brand .coin{width:26px;height:26px;min-width:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:900;color:#4A3208;
   background:radial-gradient(circle at 32% 28%,#FFE08A,#F6C453 55%,#C98F1B);box-shadow:0 0 14px rgba(246,196,83,.4)}
 .brand small{color:var(--em);font-weight:800}
-.build{font-size:9px;font-weight:800;color:var(--faint);border:1px solid var(--line);padding:2px 5px;border-radius:99px;letter-spacing:.4px}
+.build{font-size:9px;font-weight:800;color:var(--gold);border:1px solid rgba(246,196,83,.35);padding:2px 5px;border-radius:99px;letter-spacing:.4px}
 .top-right{display:flex;align-items:center;gap:7px}
 .top-month{font-size:11.5px;color:var(--muted);border:1px solid var(--line);padding:5px 9px;border-radius:99px;background:var(--sur);white-space:nowrap}
-main{flex:1;min-height:0;position:relative}
-.tab-panel{display:none;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 16px 24px;overscroll-behavior:contain}
+main{flex:1 1 auto;min-height:0;position:relative}
+.tab-panel{display:none;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 16px 26px;overscroll-behavior:contain}
 .tab-panel.active{display:block;animation:panelIn .38s cubic-bezier(.22,1,.36,1)}
 @keyframes panelIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
@@ -231,13 +234,13 @@ select.set-input{text-align:left;width:auto;max-width:170px}
 .data-btn:active{transform:scale(.96)}
 .data-btn.danger{color:var(--coral);border-color:rgba(255,98,87,.35)}
 .data-btn.gold{color:var(--gold);border-color:rgba(246,196,83,.35)}
-.data-btn.sky{color:var(--sky);border-color:rgba(87,182,255,.35)}
 .about{font-size:12px;color:var(--faint);text-align:center;padding:8px 0 4px;line-height:1.6}
 .diag{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--muted);background:var(--bg0);border:1px solid var(--line);
-  border-radius:12px;padding:11px;line-height:1.7;white-space:pre-wrap;text-align:left}
+  border-radius:12px;padding:11px;line-height:1.75;white-space:pre-wrap;text-align:left}
+.diag b{color:var(--em)}
 
 .tabbar{flex:0 0 auto;display:flex;align-items:stretch;border-top:1px solid var(--line);
-  background:rgba(9,15,12,.9);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
+  background:rgba(9,15,12,.92);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
   padding:6px 6px calc(8px + var(--sab))}
 .tab-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;color:var(--faint);font-size:10px;font-weight:600;border-radius:12px;transition:.2s}
 .tab-btn.on{color:var(--em)}
@@ -249,7 +252,7 @@ select.set-input{text-align:left;width:auto;max-width:170px}
   box-shadow:0 8px 24px rgba(47,217,138,.45),0 0 0 5px rgba(47,217,138,.1);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
 .fab:active{transform:scale(.9)}
 
-/* ============ ЭКРАН ВВОДА: заполняет экран, без вычислений геометрии ============ */
+/* ===== экран ввода: ровно по границам оболочки, без вычислений ===== */
 #txSheet{--ts:1;position:absolute;inset:0;z-index:100;display:none;padding-left:var(--sal);padding-right:var(--sar)}
 #txSheet.open{display:block}
 #txSheet.open .tx-card{animation:txIn .26s cubic-bezier(.22,1,.36,1)}
@@ -259,7 +262,8 @@ select.set-input{text-align:left;width:auto;max-width:170px}
 .tx-card{width:100%;max-width:480px;margin:0 auto;height:100%;display:flex;flex-direction:column;overflow:hidden;
   background:linear-gradient(180deg,var(--ovl) 0%,var(--bg1) 45%,var(--bg0) 100%);border-inline:1px solid var(--line2)}
 .tx-head{flex:0 0 auto;display:flex;align-items:center;gap:calc(7px*var(--ts));
-  padding:calc(9px*var(--ts) + var(--sat)) calc(12px*var(--ts)) calc(8px*var(--ts));border-bottom:1px solid var(--line);background:rgba(9,15,12,.6)}
+  padding:calc(9px*var(--ts) + var(--sat)) calc(12px*var(--ts)) calc(8px*var(--ts));
+  border-bottom:1px solid var(--line);background:rgba(9,15,12,.6)}
 .tx-head h3{flex:1;min-width:0;font-size:calc(15.5px*var(--ts));font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .head-tools{display:flex;align-items:center;gap:calc(6px*var(--ts))}
 .chip-btn{border:1px solid var(--line2);border-radius:10px;padding:calc(6px*var(--ts)) calc(8px*var(--ts));
@@ -336,7 +340,7 @@ select.set-input{text-align:left;width:auto;max-width:170px}
 .tx-foot .btn{padding:calc(13px*var(--ts));font-size:calc(15px*var(--ts));border-radius:calc(14px*var(--ts))}
 #txSheet.kbd .tx-keys,#txSheet.kbd .tx-foot{display:none}
 
-/* ============ НИЖНИЕ ШТОРКИ ============ */
+/* ===== нижние шторки ===== */
 .sheet{position:absolute;inset:0;z-index:110;display:none;padding-left:var(--sal);padding-right:var(--sar)}
 .sheet.open{display:block}
 #catSheet,#accSheet{z-index:120}
@@ -344,7 +348,7 @@ select.set-input{text-align:left;width:auto;max-width:170px}
 @keyframes fadeIn{from{opacity:0}}
 .sheet-card{position:absolute;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;
   background:linear-gradient(180deg,var(--ovl),var(--bg1));border:1px solid var(--line2);border-bottom:none;
-  border-radius:26px 26px 0 0;max-height:calc(100% - var(--sat) - 16px);display:flex;flex-direction:column;overflow:hidden;
+  border-radius:26px 26px 0 0;max-height:calc(100% - var(--sat) - 14px);display:flex;flex-direction:column;overflow:hidden;
   animation:sheetUp .38s cubic-bezier(.22,1,.36,1);box-shadow:0 -20px 60px rgba(0,0,0,.5)}
 @keyframes sheetUp{from{transform:translateY(100%)}}
 .sheet.closing .sheet-card{animation:sheetDown .22s ease forwards}
@@ -411,7 +415,7 @@ select.set-input{text-align:left;width:auto;max-width:170px}
 #toast{position:absolute;left:16px;right:16px;bottom:calc(96px + var(--sab));max-width:448px;margin:0 auto;z-index:150;
   display:flex;align-items:center;gap:10px;background:var(--ovl);border:1px solid var(--line2);border-radius:16px;
   padding:13px 16px;font-size:14px;font-weight:600;box-shadow:0 14px 40px rgba(0,0,0,.5);
-  transform:translateY(160%);opacity:0;transition:.35s cubic-bezier(.22,1,.36,1);pointer-events:none}
+  transform:translateY(180%);opacity:0;transition:.35s cubic-bezier(.22,1,.36,1);pointer-events:none}
 #toast.show{transform:none;opacity:1;pointer-events:auto}
 #toast .t-ico{font-size:17px}
 #toast span{flex:1}
@@ -431,7 +435,7 @@ select.set-input{text-align:left;width:auto;max-width:170px}
 
 <div id="app">
   <header class="topbar">
-    <div class="brand"><span class="coin">₽</span>Копейка<small>.</small><span class="build" id="buildBadge">v3.2</span></div>
+    <div class="brand"><span class="coin">₽</span>Копейка<small>.</small><span class="build" id="buildBadge">v4.0</span></div>
     <div class="top-right">
       <button class="icon-btn" id="topSound" data-action="sound" title="Звук клавиш">🔊</button>
       <span class="top-month" id="topMonth"></span>
@@ -447,7 +451,7 @@ select.set-input{text-align:left;width:auto;max-width:170px}
 </div>
 
 <div id="txSheet">
-  <div class="tx-card" id="txCard">
+  <div class="tx-card">
     <div class="tx-head">
       <button class="icon-btn" data-action="close-sheet" data-sheet="txSheet" data-ico="x"></button>
       <h3 id="txTitle">Новая операция</h3>
@@ -577,27 +581,7 @@ select.set-input{text-align:left;width:auto;max-width:170px}
 
 <script>
 'use strict';
-const BUILD='3.2.0';
-
-/* ================= SAFE AREA / ЭКРАН ================= */
-function measureSafe(){
-  const p=document.createElement('div');
-  p.style.cssText='position:absolute;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;'+
-    'padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);'+
-    'padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)';
-  document.body.appendChild(p);
-  const cs=getComputedStyle(p);
-  const r=document.documentElement.style;
-  r.setProperty('--sat',cs.paddingTop||'0px');
-  r.setProperty('--sab',cs.paddingBottom||'0px');
-  r.setProperty('--sal',cs.paddingLeft||'0px');
-  r.setProperty('--sar',cs.paddingRight||'0px');
-  p.remove();
-}
-function isStandalone(){
-  return (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
-}
-function refreshScreen(){measureSafe();fitTx()}
+const BUILD='4.0.0';
 
 /* ================= ИКОНКИ ================= */
 const IC={
@@ -649,6 +633,18 @@ function dayLabel(s){const t=todayStr();if(s===t)return 'Сегодня';const y
   return new Intl.DateTimeFormat('ru-RU',o).format(d)}
 function fullDate(s){return cap(new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(parseD(s)))}
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function isStandalone(){
+  return (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
+}
+function safeInsets(){
+  const p=document.createElement('div');
+  p.style.cssText='position:absolute;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;'+
+    'padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)';
+  document.body.appendChild(p);
+  const cs=getComputedStyle(p);
+  const r={top:cs.paddingTop,bottom:cs.paddingBottom};
+  p.remove();return r;
+}
 
 /* ================= ЗВУК ================= */
 let AC=null;
@@ -681,7 +677,7 @@ let month={y:now.getFullYear(),m:now.getMonth()};
 let txDraft=null,csDraft=null,asDraft=null,detailId=null,bulk=false,bulkSel=new Set(),undoSnap=null,cfResolve=null,
     toastTimer=null,heroPrev=0,dragId=null,dragKind=null,storageWarned=false,lastKeyAt=0,lastKeyTimer=null;
 
-function save(){try{localStorage.setItem(KEY,JSON.stringify({v:3.2,...S}))}catch(e){if(!storageWarned){storageWarned=true;showToast('Не удалось сохранить — проверьте режим Safari','⚠️')}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({v:4,...S}))}catch(e){if(!storageWarned){storageWarned=true;showToast('Не удалось сохранить — проверьте режим Safari','⚠️')}}}
 function saveUI(){try{localStorage.setItem(UIKEY,JSON.stringify(UI))}catch(e){}}
 const account=id=>S.accounts.find(a=>a.id===id)||null;
 const accName=id=>{const a=account(id);return a?a.name:'Счёт удалён'};
@@ -1054,20 +1050,19 @@ function renderMore(){
       <button class="btn ghost" style="margin-top:12px" data-action="cat-add">${icon('plus',17)} Новая категория</button></div>
     <p class="about">Переводы между счетами не используют категории<br>и не влияют на доходы и расходы.</p>`;
   } else {
-    const cur=['₽','$','€','₸','₴','zł','£','¥'],sc=S.settings.inputScale;
-    const cs=getComputedStyle(document.documentElement);
-    const diag=`Версия: ${BUILD}
-Режим: ${isStandalone()?' ярлык на рабочем столе':'браузер Safari'}
-Экран: ${window.innerWidth}×${window.innerHeight}
-Отступ сверху: ${cs.getPropertyValue('--sat').trim()}
-Отступ снизу: ${cs.getPropertyValue('--sab').trim()}
-Кэш приложения: ${('serviceWorker' in navigator&&navigator.serviceWorker.controller)?'активен':'не активен'}`;
+    const cur=['₽','$','€','₸','₴','zł','£','¥'],sc=S.settings.inputScale,ins=safeInsets();
+    const swOn=('serviceWorker' in navigator)&&navigator.serviceWorker.controller;
+    const diag=`Версия   ${BUILD}
+Режим    ${isStandalone()?'ярлык на рабочем столе':'браузер Safari'}
+Экран    ${window.innerWidth} × ${window.innerHeight}
+Верх     ${ins.top}   Низ ${ins.bottom}
+Кэш      ${swOn?'активен':'не активен'}`;
     body=`<div class="set-card"><h4>Экран и обновление</h4>
-      <div class="diag" id="diagBox">${esc(diag)}</div>
+      <div class="diag">${esc(diag)}</div>
       <div class="btn-row" style="margin-top:11px">
-        <button class="btn sky" data-action="app-update">${icon('refresh',16)} Обновить приложение</button>
-        <button class="btn ghost" data-action="measure">Пересчитать</button></div>
-      <p class="about" style="text-align:left;padding:10px 0 0">Если после обновления файлов версия сверху не изменилась — iPhone держит старую копию. Нажмите «Обновить приложение», затем удалите ярлык с рабочего стола и добавьте его заново через Safari.</p></div>
+        <button class="btn sky" data-action="app-update">${icon('refresh',16)} Обновить</button>
+        <button class="btn ghost" data-action="hard-reset">Сбросить кэш</button></div>
+      <p class="about" style="text-align:left;padding:10px 0 0">Если версия сверху не ${BUILD.split('.').slice(0,2).join('.')} — iPhone отдаёт старую копию. Нажмите «Сбросить кэш», дождитесь перезагрузки, затем удалите ярлык с рабочего стола и добавьте заново через Safari: режим статус-бара запоминается в момент создания ярлыка.</p></div>
     <div class="set-card"><h4>Бюджет</h4>
       <div class="set-row"><label>Переносить остаток бюджета</label><button class="mini-btn ${S.settings.budgetCarry?'gold':''}" data-action="toggle-carry">${S.settings.budgetCarry?'вкл':'выкл'}</button></div>
       <div class="set-row"><label>Бюджет на месяц</label><input class="set-input" id="budgetInput" inputmode="numeric" value="${S.settings.budget}" placeholder="0 = выкл"></div>
@@ -1120,7 +1115,6 @@ function fitTx(){
 function cycleScale(){const order=['auto',1,.9,.8,.7],i=order.indexOf(S.settings.inputScale);
   S.settings.inputScale=order[(i+1)%order.length];save();fitTx();renderMore();
   showToast('Масштаб ввода: '+(S.settings.inputScale==='auto'?'авто':Math.round(S.settings.inputScale*100)+'%'),'⇕')}
-
 function openSheet(id){const el=$(id);el.classList.remove('closing');el.classList.add('open');
   if(id==='txSheet')requestAnimationFrame(()=>{fitTx();requestAnimationFrame(fitTx)})}
 function closeSheet(id){const s=$(id);if(!s.classList.contains('open'))return;s.classList.add('closing');
@@ -1381,7 +1375,7 @@ function showToast(msg,ico='✅',action){$('toastMsg').textContent=msg;$('toastI
   if(action){b.style.display='block';b.textContent=action.label;b._fn=action.fn}else{b.style.display='none';b._fn=null}
   $('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),action?6500:3200)}
 
-function exportData(){const blob=new Blob([JSON.stringify({app:'kopeyka',v:3.2,exported:new Date().toISOString(),...S},null,2)],{type:'application/json'});
+function exportData(){const blob=new Blob([JSON.stringify({app:'kopeyka',v:4,exported:new Date().toISOString(),...S},null,2)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`kopeyka-${todayStr()}.json`;
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
   showToast('Резервная копия сохранена','💾')}
@@ -1414,15 +1408,23 @@ function importData(file){const r=new FileReader();
   r.readAsText(file)}
 
 /* ================= ОБНОВЛЕНИЕ ================= */
+function reloadFresh(){const u=new URL(location.href);u.searchParams.set('r',Date.now());location.replace(u.toString())}
 async function updateApp(){
   showToast('Проверяем новую версию…','🔄');
+  try{if('serviceWorker' in navigator){const reg=await navigator.serviceWorker.getRegistration();
+    if(reg){await reg.update();if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'})}}}catch(e){}
+  setTimeout(reloadFresh,600);
+}
+async function hardReset(){
+  showToast('Сбрасываем кэш приложения…','🧹');
   try{
     if('serviceWorker' in navigator){
-      const reg=await navigator.serviceWorker.getRegistration();
-      if(reg){await reg.update();if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'})}
+      const regs=await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(r=>r.unregister()));
     }
+    if(window.caches){const keys=await caches.keys();await Promise.all(keys.map(k=>caches.delete(k)))}
   }catch(e){}
-  setTimeout(()=>{const u=new URL(location.href);u.searchParams.set('r',Date.now());location.replace(u.toString())},700);
+  setTimeout(reloadFresh,500);
 }
 
 /* ================= СОБЫТИЯ ================= */
@@ -1464,8 +1466,8 @@ document.addEventListener('click',e=>{
     case 'tx-save':saveTx();break;
     case 'tx-scale':cycleScale();break;
     case 'sound':toggleSound();break;
-    case 'measure':refreshScreen();renderMore();showToast('Отступы экрана пересчитаны','📐');break;
     case 'app-update':updateApp();break;
+    case 'hard-reset':hardReset();break;
     case 'toggle-haptics':S.settings.haptics=!S.settings.haptics;save();renderMore();haptic(20);showToast('Вибрация '+(S.settings.haptics?'включена':'выключена'),'📳');break;
     case 'toggle-carry':S.settings.budgetCarry=!S.settings.budgetCarry;save();renderAll();showToast('Перенос остатка бюджета '+(S.settings.budgetCarry?'включён':'выключен'),'↩');break;
     case 'ops-chip':UI.filters.type=el.dataset.type;saveUI();$('opsChips').innerHTML=chipsHTML();renderOpsList();break;
@@ -1546,7 +1548,7 @@ document.addEventListener('focusin',e=>{
     setTimeout(()=>{fitTx();e.target.scrollIntoView({block:'center',behavior:'smooth'})},320)}
   if(e.target.id==='txDate')setTimeout(()=>{fitTx();e.target.scrollIntoView({block:'center',behavior:'smooth'})},320)});
 document.addEventListener('focusout',e=>{
-  if(e.target.id==='txNote'){setTimeout(()=>{$('txSheet').classList.remove('kbd');fitTx()},260)}});
+  if(e.target.id==='txNote')setTimeout(()=>{$('txSheet').classList.remove('kbd');fitTx()},260)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='txNote'){e.preventDefault();e.target.blur()}});
 
 document.addEventListener('dragstart',e=>{
@@ -1577,37 +1579,32 @@ $('tabbar').innerHTML=[['home','Обзор','home'],['ops','Операции','l
   [['stats','Аналитика','chart'],['more','Счета','wallet']].map(([t,l,i])=>
   `<button class="tab-btn" data-action="tab" data-tab="${t}">${icon(i,22)}<span>${l}</span><span class="tab-dot"></span></button>`).join('');
 
-/* ================= ИКОНКА ================= */
-function makeIcon(size){
-  const c=document.createElement('canvas');c.width=c.height=size;const x=c.getContext('2d');const k=size/180;
-  const g=x.createLinearGradient(0,0,size,size);g.addColorStop(0,'#16382A');g.addColorStop(1,'#07130E');
-  x.fillStyle=g;x.fillRect(0,0,size,size);
-  const rg=x.createRadialGradient(70*k,64*k,8*k,90*k,90*k,66*k);
-  rg.addColorStop(0,'#FFE08A');rg.addColorStop(.55,'#F6C453');rg.addColorStop(1,'#C98F1B');
-  x.fillStyle=rg;x.beginPath();x.arc(90*k,90*k,62*k,0,7);x.fill();
-  x.strokeStyle='rgba(74,50,8,.5)';x.lineWidth=4*k;x.beginPath();x.arc(90*k,90*k,52*k,0,7);x.stroke();
-  x.fillStyle='#4A3208';x.font=`900 ${74*k}px -apple-system, sans-serif`;x.textAlign='center';x.textBaseline='middle';
-  x.fillText('₽',90*k,94*k);
-  return c.toDataURL('image/png');
-}
+/* ================= ИКОНКА ЯРЛЫКА (PNG для iOS) ================= */
 (function(){try{
-  const i180=makeIcon(180),i192=makeIcon(192),i512=makeIcon(512);
-  $('appIcon').href=i180;$('favIcon').href=i180;
-  window.__icons={i192,i512};
+  const s=180,c=document.createElement('canvas');c.width=c.height=s;const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,s,s);g.addColorStop(0,'#16382A');g.addColorStop(1,'#07130E');
+  x.fillStyle=g;x.fillRect(0,0,s,s);
+  const rg=x.createRadialGradient(70,64,8,90,90,66);
+  rg.addColorStop(0,'#FFE08A');rg.addColorStop(.55,'#F6C453');rg.addColorStop(1,'#C98F1B');
+  x.fillStyle=rg;x.beginPath();x.arc(90,90,62,0,7);x.fill();
+  x.strokeStyle='rgba(74,50,8,.5)';x.lineWidth=4;x.beginPath();x.arc(90,90,52,0,7);x.stroke();
+  x.fillStyle='#4A3208';x.font='900 74px -apple-system, sans-serif';x.textAlign='center';x.textBaseline='middle';
+  x.fillText('₽',90,94);
+  $('appIcon').href=c.toDataURL('image/png');
 }catch(e){}})();
 
 /* ================= SERVICE WORKER ================= */
 let swReload=false;
 if('serviceWorker' in navigator){
   window.addEventListener('load',()=>{
-    navigator.serviceWorker.register('./sw.js?v='+BUILD).then(reg=>{
+    navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(reg=>{
       reg.update().catch(()=>{});
       if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'});
       reg.addEventListener('updatefound',()=>{
         const nw=reg.installing;if(!nw)return;
         nw.addEventListener('statechange',()=>{
           if(nw.state==='installed'&&navigator.serviceWorker.controller)
-            showToast('Доступна новая версия приложения','🔄',{label:'Обновить',fn:updateApp});
+            showToast('Доступна новая версия','🔄',{label:'Обновить',fn:updateApp});
         });
       });
     }).catch(()=>{});
@@ -1615,20 +1612,13 @@ if('serviceWorker' in navigator){
   navigator.serviceWorker.addEventListener('controllerchange',()=>{
     if(swReload)return;swReload=true;setTimeout(()=>location.reload(),150);
   });
-  navigator.serviceWorker.addEventListener('message',e=>{
-    if(e.data&&e.data.type==='ICONS'&&window.__icons)
-      e.source.postMessage({type:'ICONS',i192:window.__icons.i192,i512:window.__icons.i512});
-  });
 }
 
 /* ================= СТАРТ ================= */
-measureSafe();
-window.addEventListener('resize',refreshScreen);
-window.addEventListener('orientationchange',()=>setTimeout(refreshScreen,320));
-if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if($('txSheet').classList.contains('open'))fitTx()});
-window.addEventListener('pageshow',refreshScreen);
 load();renderAll();
-setTimeout(refreshScreen,120);setTimeout(refreshScreen,600);
+window.addEventListener('resize',fitTx);
+window.addEventListener('orientationchange',()=>setTimeout(()=>{fitTx();if(UI.moreSeg==='set')renderMore()},320));
+window.addEventListener('pageshow',()=>{fitTx();if(UI.moreSeg==='set')renderMore()});
 </script>
 </body>
 </html>
